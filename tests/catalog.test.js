@@ -1,3 +1,5 @@
+import { generateTracksFile } from '../src/admin/lib/generateTracks.ts';
+import { generateAlbumsFile } from '../src/admin/lib/generateAlbums.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -173,4 +175,18 @@ test('Volume 2 is a track-list reference, not a claim that the whole album is li
   const html = fs.readFileSync('dist/album/the-blooms-house-volume-2/index.html', 'utf8');
   assert.ok(html.includes('The complete collection is not confirmed'));
   assert.ok(!html.includes('"datePublished"'));
+});
+
+test('Neon/admin generators re-export the shared catalog types without rewriting them', () => {
+  for (const [generated, type, moduleName] of [
+    [generateTracksFile(tracks), 'Track', 'tracks'],
+    [generateAlbumsFile(albums), 'Album', 'albums'],
+  ]) {
+    const shared = fs.readFileSync('src/data/catalog-types.ts', 'utf8');
+    assert.ok(shared.includes(`export interface ${type}`));
+    assert.ok(generated.includes(`import type { ${type} } from './catalog-types'`));
+    assert.ok(generated.includes(`export type { ${type} } from './catalog-types'`));
+    assert.ok(!generated.includes(`interface ${type}`));
+    assert.ok(generated.includes(`export const ${moduleName}:`));
+  }
 });

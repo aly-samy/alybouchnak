@@ -1,102 +1,5 @@
-export interface Track {
-  musicbrainzRecordingId?: string;
-  musicbrainzUrl?: string;
-  releaseGroupId?: string;
-  releaseType?: 'Single';
-  releaseStatus?: 'announced' | 'available';
-  soundOnExpected?: boolean;
-  independentSoundCloud?: { url?: string; date?: string };
-  isStandaloneRelease?: boolean;
-  // Internal identifier
-  id: number;
-  slug: string;
-
-  // Basic track info
-  title: string;
-  subtitle: string;
-  description: string;
-  coverImage: string;
-  artist: string;
-  releaseDate: string;
-  duration: string;
-  bpm: number;
-  genre?: string;
-  ageRange: string;
-  mood: string;
-  routine?: 'Playtime' | 'Bedtime' | 'Bath Time' | 'Mealtime' | 'Cleanup' | 'Transition' | 'Learning' | 'Celebration' | 'Movement';
-
-  // International codes
-  isrc: string; // International Standard Recording Code
-  iswc?: string; // International Standard Musical Work Code (composition)
-  upc: string;  // Universal Product Code (album)
-
-  // Album info
-  album: string;
-  albumUrl: string;
-
-  // Streaming URLs
-  spotifyUrl: string;
-  appleMusicUrl: string;
-  youtubeUrl: string;
-  amazonUrl?: string;
-  otherUrl?: string; // Link to push.fm or other streaming platforms
-
-  // Lyrics (preview array for display, full text for SEO/lyrics page)
-  lyricsPreview: string[];
-  lyricsFull: string;
-
-  // Educational content
-  educationalBenefits: {
-    title: string;
-    description: string;
-  }[];
-
-  // Artist insights
-  artistNote: string;
-
-  // Related tracks (by id)
-  relatedTracks: number[];
-
-  // Complete SEO metadata
-  seo: {
-    title: string;
-    description: string;
-    keywords: string;
-    canonical: string;
-    ogImage: string;
-  };
-
-  // Schema.org structured data
-  trackSchema: {
-    '@context': string;
-    '@type': string;
-    '@id': string;
-    name: string;
-    url: string;
-    duration: string;
-    genre: string;
-    byArtist: {
-      '@type': string;
-      '@id'?: string;
-      name: string;
-    };
-    inAlbum?: {
-      '@type': string;
-      name: string;
-      '@id': string;
-    };
-    datePublished?: string;
-    isrcCode?: string;
-    recordingOf?: {
-      '@type': 'MusicComposition';
-      name: string;
-      iswcCode: string;
-    };
-    description: string;
-    image: string;
-    sameAs?: string[];
-  };
-}
+import type { Track } from './catalog-types';
+export type { Track } from './catalog-types';
 
 export const tracks: Track[] = [
   {
@@ -2854,11 +2757,11 @@ export const tracks: Track[] = [
     "amazonUrl": "",
     "routine": "Movement",
     "otherUrl": "",
+    "soundOnExpected": true,
     "independentSoundCloud": {
       "date": "2026-10-15",
       "url": "https://soundcloud.com/aly-bouchnak/layla-s-coming"
-    },
-    "soundOnExpected": true
+    }
   },
   {
     "id": 32,
@@ -2933,11 +2836,11 @@ export const tracks: Track[] = [
     "otherUrl": "https://sndo.ffm.to/4ko3n94",
     "releaseStatus": "available",
     "iswc": "T-341.831.906-5",
+    "releaseType": "Single",
     "independentSoundCloud": {
       "date": "2026-09-25",
       "url": "https://soundcloud.com/aly-bouchnak/silly-goodbye-dance-see-you-later-alligator"
-    },
-    "releaseType": "Single"
+    }
   },
   {
     "id": 33,
@@ -3092,11 +2995,11 @@ export const tracks: Track[] = [
     "otherUrl": "",
     "releaseStatus": "announced",
     "iswc": "T-341.831.849-3",
+    "releaseType": "Single",
     "independentSoundCloud": {
       "date": "2026-10-09",
       "url": "https://soundcloud.com/aly-bouchnak/llama-drama-in-pajamas"
-    },
-    "releaseType": "Single"
+    }
   },
   {
     "id": 35,
