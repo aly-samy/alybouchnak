@@ -213,29 +213,28 @@ const Hero = () => {
               {/* Circular badge */}
               <div
                 ref={badgeRef}
-                className="absolute top-[5%] left-[5%] lg:top-[10%] lg:left-[10%] z-20"
+                className="absolute top-[5%] left-[5%] z-20"
                 style={{ transform: 'rotate(-12deg)' }}
               >
-                <div className="w-28 h-28 sm:w-36 sm:h-36 lg:w-44 lg:h-44 bg-[#F26B3A] rounded-full flex items-center justify-center shadow-lg animate-pulse-soft">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 xl:w-28 xl:h-28 bg-[#F26B3A] rounded-full flex items-center justify-center shadow-lg animate-pulse-soft">
                   <div className="text-center text-white px-4">
-                    <span className="font-['Fredoka_One'] text-lg sm:text-xl lg:text-2xl block">The</span>
-                    <span className="font-['Fredoka_One'] text-xl sm:text-2xl lg:text-3xl block">Bloom's</span>
-                    <span className="font-['Fredoka_One'] text-lg sm:text-xl lg:text-2xl block">House</span>
+                    <span className="font-['Fredoka_One'] text-sm sm:text-base xl:text-lg block">The</span>
+                    <span className="font-['Fredoka_One'] text-base sm:text-lg xl:text-xl block">Bloom's</span>
+                    <span className="font-['Fredoka_One'] text-sm sm:text-base xl:text-lg block">House</span>
                   </div>
                 </div>
               </div>
 
               <OptimizedImage
                 ref={avatarRef}
-                src="/images/aly-bouchnak-hero.webp"
-                alt="Aly Bouchnak"
+                src="/images/aly-bouchnak-blue-hero.webp"
+                alt="Aly Bouchnak’s plush DJ character wearing headphones and an orange jacket"
                 width={640}
                 height={640}
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 fetchPriority="high"
                 loading="eager"
-                className="relative z-10 w-full max-w-md lg:max-w-lg xl:max-w-xl h-auto object-contain animate-float"
-                style={{ marginBottom: '-5vh' }}
+                className="relative z-10 w-full max-w-md lg:max-w-lg xl:max-w-xl h-auto aspect-square rounded-3xl object-cover shadow-xl"
               />
             </div>
           </div>

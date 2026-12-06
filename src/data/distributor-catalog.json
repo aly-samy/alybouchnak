@@ -1,0 +1,101 @@
+{
+  "cancelledEps": [
+    {
+      "groupId": "74a40f05-3c66-44dd-9726-cd360533da8d",
+      "upc": "5064041868062",
+      "trackSlug": "silly-goodbye-dance-see-you-later-alligator"
+    },
+    {
+      "groupId": "aa90fdad-b6fb-4113-8398-e0e344d3dc22",
+      "upc": "5064041997960",
+      "trackSlug": "llama-drama-in-pajamas"
+    }
+  ],
+  "singles": [
+    {
+      "trackSlug": "silly-goodbye-dance-see-you-later-alligator",
+      "title": "Silly Goodbye Dance",
+      "releaseDate": "2026-12-04",
+      "coverImage": "/images/silly-goodbye-dance-soundon.jpg",
+      "otherUrl": "https://sndo.ffm.to/4ko3n94",
+      "releaseStatus": "available",
+      "upc": "5064084303704",
+      "isrc": "GXFHP2678212",
+      "iswc": "T-341.831.906-5",
+      "duration": "2:37",
+      "bpm": 129,
+      "subtitle": "A preschool goodbye song with animal actions",
+      "description": "Silly Goodbye Dance by Aly Bouchnak is a playful goodbye song for preschool circle time, daycare, and playtime. Wave, hop like a kangaroo, stomp like a dinosaur, and join the animal call-and-response.",
+      "spotifyUrl": "https://open.spotify.com/track/6Jvo1HOj8a1SPtJGBSZKQ4",
+      "youtubeUrl": "https://music.youtube.com/browse/MPREb_UARgbv7VpRQ",
+      "lyricsFull": "",
+      "lyricsPreview": [],
+      "artistNote": ""
+    },
+    {
+      "trackSlug": "llama-drama-in-pajamas",
+      "title": "Llama (Drama in Pajamas)",
+      "coverImage": "/images/llama-drama-in-pajamas-soundon.webp",
+      "releaseStatus": "announced",
+      "upc": "5064084305135",
+      "isrc": "GXFHP2629495",
+      "iswc": "T-341.831.849-3",
+      "releaseDate": "2026-12-18T06:00:00Z"
+    },
+    {
+      "trackSlug": "the-wiggity-twist",
+      "createTrack": true,
+      "title": "The Wiggity Twist",
+      "subtitle": "A wiggle dance for toddlers and preschoolers",
+      "description": "The Wiggity Twist by Aly Bouchnak turns little wiggles into an easy dance break. It is the first single from The Bloom’s House: Volume 3.",
+      "releaseDate": "2027-01-01",
+      "releaseStatus": "announced",
+      "coverImage": "/images/the-wiggity-twist-soundon.webp",
+      "duration": "2:57",
+      "genre": "Children's Music",
+      "routine": "Movement",
+      "upc": "5064084980530",
+      "isrc": "QT8CS2683527",
+      "iswc": "T-346.080.359-8",
+      "otherUrl": "https://sndo.ffm.to/m5alnro"
+    }
+  ],
+  "shelvedEps": [
+    {
+      "groupId": "d2fab4e4-27ad-4e4e-9375-380ae2c3c011",
+      "upc": "5064041235277",
+      "trackSlug": "laylas-coming",
+      "soundOnExpected": true
+    },
+    {
+      "groupId": "fe14778e-cdcb-4c3a-b568-bd84c563d693",
+      "upc": "5064011078002",
+      "trackSlug": "billy-boy"
+    }
+  ],
+  "independentSoundCloud": [
+    {
+      "trackSlug": "silly-goodbye-dance-see-you-later-alligator",
+      "date": "2026-09-25",
+      "url": "https://soundcloud.com/aly-bouchnak/silly-goodbye-dance-see-you-later-alligator"
+    },
+    {
+      "trackSlug": "llama-drama-in-pajamas",
+      "date": "2026-10-09",
+      "url": "https://soundcloud.com/aly-bouchnak/llama-drama-in-pajamas"
+    },
+    {
+      "trackSlug": "laylas-coming",
+      "date": "2026-10-15",
+      "url": "https://soundcloud.com/aly-bouchnak/layla-s-coming"
+    },
+    {
+      "trackSlug": "billy-boy",
+      "date": "2026-09-11",
+      "url": "https://soundcloud.com/aly-bouchnak/billy-boy"
+    }
+  ],
+  "unverifiedAlbums": [
+    "the-blooms-house-volume-2"
+  ]
+}

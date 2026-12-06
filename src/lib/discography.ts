@@ -10,7 +10,9 @@ export interface CatalogItem {
   genre?: string;
   mood?: string;
   isStandaloneRelease?: boolean;
+  releaseStatus?: 'announced' | 'available';
   trackIds?: number[];
+  status?: 'available' | 'coming-soon' | 'unverified';
 }
 export interface CatalogRelease extends CatalogItem {
   type: string;
@@ -46,7 +48,7 @@ export function getDiscographyReleases(
   section: DiscographySection,
 ): CatalogRelease[] {
   const bedtimeIds = new Set(albums.find(album => album.slug === 'tuned-for-dreams')?.trackIds || []);
-  const albumItems = albums.map((a) => ({
+  const albumItems = albums.filter(a => a.status !== "unverified").map((a) => ({
     ...a,
     type: a.type || "Album",
     href: `/album/${a.slug}`,

@@ -113,7 +113,7 @@ export const faqs: FAQ[] = [
     category: "Music & Parenting",
     question: "Which song can mark the end of an activity?",
     answer:
-      "Silly Goodbye Dance (See You Later Alligator) is a goodbye song with animal rhymes, waving, and movement cues. Its recording page contains the full artist-supplied lyrics, including the spoken lines, and the ISRC GXFHP2678212. It is an option for the end of a play session or classroom activity.",
+      "Silly Goodbye Dance is a goodbye song with animal rhymes, waving, and movement cues. Its recording page contains the full artist-supplied lyrics, including the spoken lines, and the ISRC GXFHP2678212. It is an option for the end of a play session or classroom activity.",
   },
   {
     id: 16,

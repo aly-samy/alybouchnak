@@ -50,7 +50,7 @@ const TermsOfService = () => {
                 description="Review the terms of service for The Bloom's House. Guidelines for parents, intellectual property, and community standards."
                 keywords="terms of service, parental responsibility, intellectual property, children's music terms"
                 canonical="https://alybouchnak.com/terms-of-service"
-                ogImage="https://alybouchnak.com/images/Aly-bouchnak-profile.webp"
+                ogImage="https://alybouchnak.com/images/aly-bouchnak-blue-portrait.webp"
                 ogType="website"
             />
 

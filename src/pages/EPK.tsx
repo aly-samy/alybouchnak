@@ -20,7 +20,6 @@ export default function EPK() {
     url: "https://alybouchnak.com/epk",
     name: press.title,
     description: press.description,
-    dateModified: press.updatedOn,
     mainEntity: {
       ...artistSchema,
       "@context": undefined,
@@ -55,7 +54,7 @@ export default function EPK() {
             </p>
           </div>
           <OptimizedImage
-            src="/images/Aly-bouchnak-profile.webp"
+            src="/images/aly-bouchnak-blue-portrait.webp"
             alt="Aly Bouchnak"
             width={240}
             height={240}
@@ -236,7 +235,7 @@ export default function EPK() {
                       </Link>
                     </th>
                     <td className="py-3 pr-4 whitespace-nowrap">
-                      <time dateTime={item.date}>{item.date}</time>
+                      {item.date ? <time dateTime={item.date}>{item.date}</time> : item.independentSoundCloud ? 'Date not listed' : 'Not announced'}{item.independentSoundCloud && ' (SoundCloud)'}
                     </td>
                     <td className="py-3 font-mono whitespace-nowrap">
                       {item.isrc || "Not listed"}

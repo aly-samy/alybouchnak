@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Suspense, lazy } from 'react';
 
@@ -88,6 +88,8 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/epk" element={<EPK />} />
             {/* Dynamic Track Routes - All tracks rendered from centralized data */}
+            <Route path="/track/silly-goodbye-dance-see-you-later-alligator-2026" element={<Navigate replace to="/track/silly-goodbye-dance-see-you-later-alligator/" />} />
+            <Route path="/track/llama-drama-in-pajamas-2026" element={<Navigate replace to="/track/llama-drama-in-pajamas/" />} />
             <Route path="/track/:slug" element={<DynamicTrackPage />} />
             {/* Dynamic Content Routes */}
             <Route path="/playlists" element={<Playlists />} />
@@ -95,6 +97,10 @@ function App() {
             <Route path="/articles" element={<Articles />} />
             <Route path="/press" element={<Press />} />
             <Route path="/resources" element={<Resources />} />
+            <Route path="/album/silly-goodbye-dance-see-you-later-alligator" element={<Navigate replace to="/track/silly-goodbye-dance-see-you-later-alligator/" />} />
+            <Route path="/album/llama-drama-in-pajamas" element={<Navigate replace to="/track/llama-drama-in-pajamas/" />} />
+            <Route path="/album/laylas-coming" element={<Navigate replace to="/track/laylas-coming/" />} />
+            <Route path="/album/billy-boy" element={<Navigate replace to="/track/billy-boy/" />} />
             <Route path="/album/:slug" element={<DynamicAlbumPage />} />
             <Route path="/playlist/:slug" element={<DynamicPlaylistPage />} />
             <Route path="/theme-collection/:slug" element={<DynamicThemeCollectionPage />} />

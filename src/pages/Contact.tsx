@@ -101,7 +101,7 @@ const Contact = () => {
         description="Get in touch with Aly Bouchnak for collaborations, inquiries, or questions about children's music. Send a message through our contact form."
         keywords="contact Aly Bouchnak, children's music collaboration, music inquiry, contact form"
         canonical="https://alybouchnak.com/contact"
-        ogImage="https://alybouchnak.com/images/aly-bouchnak-contact.webp"
+        ogImage="https://alybouchnak.com/images/aly-bouchnak-blue-portrait.webp"
         ogType="website"
         schemaData={{
           "@context": "https://schema.org",

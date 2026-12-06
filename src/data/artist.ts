@@ -4,7 +4,7 @@ export const artistSchema = {
   '@id': 'https://alybouchnak.com/#artist',
   name: 'Aly Bouchnak',
   url: 'https://alybouchnak.com/',
-  image: 'https://alybouchnak.com/images/Aly-bouchnak-profile.webp',
+  image: 'https://alybouchnak.com/images/aly-bouchnak-blue-portrait.webp',
   description: "Independent children's music artist, songwriter and producer, and creator of The Bloom's House.",
   knowsAbout: ["Children's Music", 'Songwriting', 'Music Production'],
   identifier: [

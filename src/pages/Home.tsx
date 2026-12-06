@@ -78,7 +78,7 @@ function Home() {
         description="Aly Bouchnak creates modern nursery rhymes and kids pop songs for toddlers and preschoolers. Stream movement-based family dance music from The Bloom’s House."
         keywords="toddler music, preschool songs, nursery rhymes remix, kids dance songs, movement songs for toddlers, family dance music, educational kids music"
         canonical="https://alybouchnak.com/"
-        ogImage="https://alybouchnak.com/images/Aly-bouchnak-profile.webp"
+        ogImage="https://alybouchnak.com/images/aly-bouchnak-blue-portrait.webp"
         ogType="website"
         schemaData={artistSchema}
       />

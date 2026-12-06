@@ -1,39 +1,25 @@
 {
   "releases": [
     {
-      "title": "The Bloom's House: Volume 2",
-      "type": "Album",
-      "date": "2026-10-23",
-      "href": "/album/the-blooms-house-volume-2",
-      "upc": "5064091070064"
-    },
-    {
-      "title": "Layla's Coming",
-      "type": "EP",
-      "date": "2026-10-15",
-      "href": "/album/laylas-coming",
-      "upc": "5064041235277"
+      "title": "The Wiggity Twist",
+      "type": "Single",
+      "date": "2027-01-01",
+      "href": "/track/the-wiggity-twist",
+      "upc": "5064084980530"
     },
     {
       "title": "Llama (Drama in Pajamas)",
-      "type": "EP",
-      "date": "2026-10-09",
-      "href": "/album/llama-drama-in-pajamas",
-      "upc": "5064041997960"
+      "type": "Single",
+      "date": "2026-12-18",
+      "href": "/track/llama-drama-in-pajamas",
+      "upc": "5064084305135"
     },
     {
-      "title": "Silly Goodbye Dance (See You Later Alligator)",
-      "type": "EP",
-      "date": "2026-09-25",
-      "href": "/album/silly-goodbye-dance-see-you-later-alligator",
-      "upc": "5064041868062"
-    },
-    {
-      "title": "Billy Boy",
-      "type": "EP",
-      "date": "2026-09-11",
-      "href": "/album/billy-boy",
-      "upc": "5064011078002"
+      "title": "Silly Goodbye Dance",
+      "type": "Single",
+      "date": "2026-12-04",
+      "href": "/track/silly-goodbye-dance-see-you-later-alligator",
+      "upc": "5064084303704"
     },
     {
       "title": "Who is Daddy’s Favorite?",
@@ -224,7 +210,11 @@
       "slug": "billy-boy",
       "isrc": "GXF972681613",
       "date": "2026-09-11",
-      "href": "/track/billy-boy"
+      "href": "/track/billy-boy",
+      "independentSoundCloud": {
+        "date": "2026-09-11",
+        "url": "https://soundcloud.com/aly-bouchnak/billy-boy"
+      }
     },
     {
       "title": "Bock Bock Chicken",
@@ -294,14 +284,22 @@
       "slug": "laylas-coming",
       "isrc": "GXJ2E2651404",
       "date": "2026-10-15",
-      "href": "/track/laylas-coming"
+      "href": "/track/laylas-coming",
+      "independentSoundCloud": {
+        "date": "2026-10-15",
+        "url": "https://soundcloud.com/aly-bouchnak/layla-s-coming"
+      }
     },
     {
       "title": "Llama (Drama in Pajamas)",
       "slug": "llama-drama-in-pajamas",
       "isrc": "GXFHP2629495",
       "date": "2026-10-09",
-      "href": "/track/llama-drama-in-pajamas"
+      "href": "/track/llama-drama-in-pajamas",
+      "independentSoundCloud": {
+        "date": "2026-10-09",
+        "url": "https://soundcloud.com/aly-bouchnak/llama-drama-in-pajamas"
+      }
     },
     {
       "title": "Mary Had a Little Lamb (School Party)",
@@ -339,11 +337,15 @@
       "href": "/track/pet-pop-animal-song"
     },
     {
-      "title": "Silly Goodbye Dance (See You Later Alligator)",
+      "title": "Silly Goodbye Dance",
       "slug": "silly-goodbye-dance-see-you-later-alligator",
       "isrc": "GXFHP2678212",
       "date": "2026-09-25",
-      "href": "/track/silly-goodbye-dance-see-you-later-alligator"
+      "href": "/track/silly-goodbye-dance-see-you-later-alligator",
+      "independentSoundCloud": {
+        "date": "2026-09-25",
+        "url": "https://soundcloud.com/aly-bouchnak/silly-goodbye-dance-see-you-later-alligator"
+      }
     },
     {
       "title": "The Alphabet Song",
@@ -442,6 +444,13 @@
       "isrc": "GX8LD2630428",
       "date": "2026-03-27",
       "href": "/track/wheels-on-the-bus-party-ride"
+    },
+    {
+      "title": "The Wiggity Twist",
+      "slug": "the-wiggity-twist",
+      "isrc": "QT8CS2683527",
+      "date": "2027-01-01",
+      "href": "/track/the-wiggity-twist"
     },
     {
       "title": "The Wise Mice (Memory Game)",

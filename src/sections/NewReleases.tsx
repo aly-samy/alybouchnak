@@ -8,18 +8,21 @@ import OptimizedImage from '../components/OptimizedImage';
 gsap.registerPlugin(ScrollTrigger);
 
 // Helper to determine release status based on date
-function getReleaseStatus(releaseDate: string): 'Upcoming' | 'Pre-Saves' | 'Released' {
+function getReleaseStatus(releaseDate: string, announced: boolean, hasPreSave: boolean): Release['status'] {
   const today = new Date();
   const release = new Date(releaseDate);
   const diffTime = release.getTime() - today.getTime();
   const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
+  if (announced && diffDays <= 0) return 'Announced';
+  if (announced && hasPreSave) return 'Pre-Saves';
   if (diffDays > 0) return 'Upcoming';
   return 'Released';
 }
 
 // Get recent tracks from centralized data
 const recentTracks = [...getAllTracks()]
+  .filter(track => Number.isFinite(Date.parse(track.releaseDate)))
   .sort((a, b) => new Date(b.releaseDate).getTime() - new Date(a.releaseDate).getTime())
   .slice(0, 6);
 
@@ -30,7 +33,7 @@ interface Release {
   description: string;
   image: string;
   link: string;
-  status: 'Upcoming' | 'Pre-Saves' | 'Released';
+  status: 'Upcoming' | 'Pre-Saves' | 'Announced' | 'Released';
 }
 
 // Convert tracks to releases format
@@ -46,7 +49,7 @@ const releases: Release[] = recentTracks.map((track, index) => ({
   description: track.description,
   image: track.coverImage,
   link: `/track/${track.slug}`,
-  status: getReleaseStatus(track.releaseDate)
+  status: getReleaseStatus(track.releaseDate, track.releaseStatus === 'announced', Boolean(track.otherUrl))
 }));
 
 const NewReleases = () => {
@@ -122,15 +125,10 @@ const NewReleases = () => {
       case 'Pre-Saves':
         return 'Pre-Save';
       case 'Upcoming':
-        return 'Coming Soon';
+        return 'Release Details';
+      case 'Announced':
+        return 'Release Details';
     }
-  };
-
-  const getButtonClass = (status: Release['status']) => {
-    if (status === 'Upcoming') {
-      return 'inline-flex items-center justify-center w-full px-6 py-3 bg-gray-300 text-gray-500 font-bold rounded-full cursor-not-allowed';
-    }
-    return 'btn-primary w-full justify-center';
   };
 
   return (
@@ -182,25 +180,16 @@ const NewReleases = () => {
                   {release.title}
                 </h3>
                 <p className="text-sm text-[#F26B3A] font-semibold">
-                  {release.status === 'Released' ? 'Released' : release.status === 'Pre-Saves' ? 'Releasing' : 'Coming'}: {release.date}
+                  {release.status === 'Released' ? 'Released' : release.status === 'Announced' ? 'Announced date' : release.status === 'Pre-Saves' ? 'Releasing' : 'Coming'}: {release.date}
                 </p>
                 <p className="text-sm text-[#2A2A2A] line-clamp-2">
                   {release.description}
                 </p>
 
                 {/* Button */}
-                {release.status === 'Upcoming' ? (
-                  <button className={getButtonClass(release.status)} disabled>
-                    {getButtonText(release.status)}
-                  </button>
-                ) : (
-                  <a
-                    href={release.link}
-                    className={getButtonClass(release.status)}
-                  >
-                    {getButtonText(release.status)}
-                  </a>
-                )}
+                <a href={release.link} className="btn-primary w-full justify-center">
+                  {getButtonText(release.status)}
+                </a>
               </div>
             </div>
           ))}

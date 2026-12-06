@@ -17,13 +17,19 @@ const SEO = ({
   description,
   keywords = "children's music, kids songs, educational music, toddler songs, family music, digital pop for kids",
   canonical: canonicalProp,
-  ogImage = 'https://alybouchnak.com/images/Aly-bouchnak-profile.webp',
+  ogImage = 'https://alybouchnak.com/images/aly-bouchnak-blue-portrait.webp',
   ogType = 'website',
   schemaData,
   noIndex = false,
 }: SEOProps) => {
   const location = useLocation();
-  const canonical = canonicalProp || `https://alybouchnak.com${location.pathname}`;
+  const target = new URL(canonicalProp || location.pathname, 'https://alybouchnak.com');
+  if (target.origin === 'https://alybouchnak.com') {
+    target.pathname = `${target.pathname.toLowerCase().replace(/\/+$/, '')}/`;
+    target.search = '';
+    target.hash = '';
+  }
+  const canonical = target.href;
   useEffect(() => {
     // Update document title
     document.title = title;

@@ -215,7 +215,7 @@ export const playlists: Playlist[] = [
 ];
 
 export function getPlaylistBySlug(slug: string): Playlist | undefined {
-  return playlists.find(playlist => playlist.slug === slug);
+  return playlists.find(playlist => playlist.slug.toLowerCase() === slug.toLowerCase());
 }
 
 export function getAllPlaylists(): Playlist[] {

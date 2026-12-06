@@ -1,4 +1,16 @@
 /admin /index.html 200
 /admin/* /index.html 200
 /manage-subscription /index.html 200
+/album/silly-goodbye-dance-see-you-later-alligator /track/silly-goodbye-dance-see-you-later-alligator/ 301
+/album/silly-goodbye-dance-see-you-later-alligator/ /track/silly-goodbye-dance-see-you-later-alligator/ 301
+/album/llama-drama-in-pajamas /track/llama-drama-in-pajamas/ 301
+/album/llama-drama-in-pajamas/ /track/llama-drama-in-pajamas/ 301
+/track/silly-goodbye-dance-see-you-later-alligator-2026 /track/silly-goodbye-dance-see-you-later-alligator/ 301
+/track/silly-goodbye-dance-see-you-later-alligator-2026/ /track/silly-goodbye-dance-see-you-later-alligator/ 301
+/track/llama-drama-in-pajamas-2026 /track/llama-drama-in-pajamas/ 301
+/track/llama-drama-in-pajamas-2026/ /track/llama-drama-in-pajamas/ 301
+/album/laylas-coming /track/laylas-coming/ 302
+/album/laylas-coming/ /track/laylas-coming/ 302
+/album/billy-boy /track/billy-boy/ 302
+/album/billy-boy/ /track/billy-boy/ 302
 /* /404.html 404

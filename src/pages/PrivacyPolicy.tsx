@@ -50,7 +50,7 @@ const PrivacyPolicy = () => {
                 description="Learn about how we protect your family's privacy at The Bloom's House. Our Kids-First data commitment and COPPA/GDPR compliance."
                 keywords="privacy policy, kids privacy, COPPA, GDPR, children's music privacy"
                 canonical="https://alybouchnak.com/privacy-policy"
-                ogImage="https://alybouchnak.com/images/Aly-bouchnak-profile.webp"
+                ogImage="https://alybouchnak.com/images/aly-bouchnak-blue-portrait.webp"
                 ogType="website"
             />
 

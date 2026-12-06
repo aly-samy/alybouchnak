@@ -3,6 +3,9 @@ export interface Track {
   musicbrainzUrl?: string;
   releaseGroupId?: string;
   releaseType?: 'Single';
+  releaseStatus?: 'announced' | 'available';
+  soundOnExpected?: boolean;
+  independentSoundCloud?: { url?: string; date?: string };
   isStandaloneRelease?: boolean;
   // Internal identifier
   id: number;
@@ -24,6 +27,7 @@ export interface Track {
 
   // International codes
   isrc: string; // International Standard Recording Code
+  iswc?: string; // International Standard Musical Work Code (composition)
   upc: string;  // Universal Product Code (album)
 
   // Album info
@@ -76,13 +80,18 @@ export interface Track {
       '@id'?: string;
       name: string;
     };
-    inAlbum: {
+    inAlbum?: {
       '@type': string;
       name: string;
       '@id': string;
     };
-    datePublished: string;
+    datePublished?: string;
     isrcCode?: string;
+    recordingOf?: {
+      '@type': 'MusicComposition';
+      name: string;
+      iswcCode: string;
+    };
     description: string;
     image: string;
     sameAs?: string[];
@@ -2780,14 +2789,14 @@ export const tracks: Track[] = [
     "description": "Layla arrives on her light-up scooter in a movement song with glowing wheels, scooter slides, helmet taps, wiggles and freeze-dance cues.",
     "coverImage": "/images/release-dbc6724f-345d-416c-a79d-8d67db5a6acc.jpg",
     "artist": "Aly Bouchnak",
-    "releaseDate": "2026-10-15",
+    "releaseDate": "",
     "duration": "2:32",
     "bpm": 0,
     "genre": "Children's Music",
     "ageRange": "",
     "mood": "Energetic",
     "isrc": "GXJ2E2651404",
-    "upc": "5064041235277",
+    "upc": "",
     "album": "The Bloom's House: Volume 2",
     "albumUrl": "/album/the-blooms-house-volume-2",
     "spotifyUrl": "",
@@ -2835,7 +2844,8 @@ export const tracks: Track[] = [
       "description": "Layla arrives on her light-up scooter in a movement song with glowing wheels, scooter slides, helmet taps, wiggles and freeze-dance cues.",
       "image": "https://alybouchnak.com/images/release-dbc6724f-345d-416c-a79d-8d67db5a6acc.jpg",
       "sameAs": [
-        "https://musicbrainz.org/recording/353f3da5-fe78-49c4-ac67-33e873a0a49f"
+        "https://musicbrainz.org/recording/353f3da5-fe78-49c4-ac67-33e873a0a49f",
+        "https://soundcloud.com/aly-bouchnak/layla-s-coming"
       ]
     },
     "musicbrainzRecordingId": "353f3da5-fe78-49c4-ac67-33e873a0a49f",
@@ -2843,55 +2853,53 @@ export const tracks: Track[] = [
     "isStandaloneRelease": false,
     "amazonUrl": "",
     "routine": "Movement",
-    "otherUrl": ""
+    "otherUrl": "",
+    "independentSoundCloud": {
+      "date": "2026-10-15",
+      "url": "https://soundcloud.com/aly-bouchnak/layla-s-coming"
+    },
+    "soundOnExpected": true
   },
   {
     "id": 32,
     "slug": "silly-goodbye-dance-see-you-later-alligator",
-    "title": "Silly Goodbye Dance (See You Later Alligator)",
-    "subtitle": "Music by Aly Bouchnak",
-    "description": "A goodbye transition song with animal rhymes, waving, hugs, kisses, stomping and the familiar “See you later, alligator!” refrain.",
-    "coverImage": "/images/release-ca9fbe69-f47d-4646-a592-439e9ed7165b.jpg",
+    "title": "Silly Goodbye Dance",
+    "subtitle": "A preschool goodbye song with animal actions",
+    "description": "Silly Goodbye Dance by Aly Bouchnak is a playful goodbye song for preschool circle time, daycare, and playtime. Wave, hop like a kangaroo, stomp like a dinosaur, and join the animal call-and-response.",
+    "coverImage": "/images/silly-goodbye-dance-soundon.jpg",
     "artist": "Aly Bouchnak",
-    "releaseDate": "2026-09-25",
-    "duration": "2:58",
-    "bpm": 0,
+    "releaseDate": "2026-12-04",
+    "duration": "2:37",
+    "bpm": 129,
     "genre": "Children's Music",
     "ageRange": "",
     "mood": "Playful",
     "isrc": "GXFHP2678212",
-    "upc": "5064041868062",
+    "upc": "5064084303704",
     "album": "The Bloom's House: Volume 2",
     "albumUrl": "/album/the-blooms-house-volume-2",
-    "spotifyUrl": "",
+    "spotifyUrl": "https://open.spotify.com/track/6Jvo1HOj8a1SPtJGBSZKQ4",
     "appleMusicUrl": "",
-    "youtubeUrl": "",
-    "lyricsPreview": [
-      "Goodbye, goodbye, it's time to fly",
-      "Wave your hands up to the sky!",
-      "Good Good Good",
-      "Goodbyeeeee",
-      "See you later... ALLIGATOR!",
-      "In a while... CROCODILE!"
-    ],
-    "lyricsFull": "Goodbye, goodbye, it's time to fly\nWave your hands up to the sky!\nGood Good Good\nGoodbyeeeee\n\nSee you later... ALLIGATOR!\nIn a while... CROCODILE!\nSee you soon... BABOON! (Ooh-ooh-aah!)\nTake care... POLAR BEAR! (Brrr!)\n\nSee you later... ALLIGATOR!\nIn a while... CROCODILE!\nSee you later... ALLIGATOR!\nIn a while... CROCODILE!\nOh, oh, oh\nSee you later...\nAh, Ah, Ah\nALLIGATOR!\nBye bye ... bye bye bye\n\nGoodbye, goodbye, it's time to fly\nWave your hands up to the sky!\nWe built our blocks, we sang our song\nNow stomp your feet and march along!\n(Stomp-stomp-stomp!)\n\nGive a hug...\nLADYBUG!\nBlow a kiss...\nJELLYFISH! (Bloop-mwah!)\nToodaloo...\nKANGAROO! (Hop, hop, hop!)\nOut the door...\nDINOSAUR! (Stomp and RAWR!)\n\nSee you later... ALLIGATOR!\nIn a while... CROCODILE!\nSee you later... ALLIGATOR!\nIn a while... CROCODILE!\nOh, oh, oh\nSee you later...\nAh, Ah, Ah\nALLIGATOR!\nBye bye ... bye bye bye\n\nGotta run, Honey Bun!\nNot too long, King Kong!\nStay cool... Silly Fool!\nChop chop, Lollipop!\n\nAdios, Hippos!\nBye bye, Butterfly!\nToodaloo, Caribou!\nGive a wave... Concave!\n\nWait. Concave? That's not an animal\nOhhhhhhhh\n\nBut it rhymes!\n\nHmmmmmmmmm\nOkay, you win. Give a wave, Concave!\n\nGoodbye, goodbye, it's time to fly\nWave your hands up to the sky!\nWe built our blocks, we sang our song\nNow stomp your feet and march along!\n(Stomp-stomp-stomp!)\n\nSee you later... ALLIGATOR!\nIn a while... CROCODILE!\nSee you later... ALLIGATOR!\nIn a while... CROCODILE!\nOh, oh, oh\nSee you later...\nAh, Ah, Ah\nALLIGATOR!\nBye bye bye bye bye",
+    "youtubeUrl": "https://music.youtube.com/browse/MPREb_UARgbv7VpRQ",
+    "lyricsPreview": [],
+    "lyricsFull": "",
     "educationalBenefits": [],
     "artistNote": "",
     "relatedTracks": [],
     "seo": {
-      "title": "Silly Goodbye Dance (See You Later Alligator) | Aly Bouchnak",
-      "description": "A goodbye transition song with animal rhymes, waving, hugs, kisses, stomping and the familiar “See you later, alligator!” refrain.",
+      "title": "Silly Goodbye Dance | Aly Bouchnak",
+      "description": "Silly Goodbye Dance by Aly Bouchnak is a playful goodbye song for preschool circle time, daycare, and playtime. Wave, hop like a kangaroo, stomp like a dinosaur, and join the animal call-and-response.",
       "keywords": "Aly Bouchnak, The Blooms House, childrens music",
       "canonical": "https://alybouchnak.com/track/silly-goodbye-dance-see-you-later-alligator",
-      "ogImage": "https://alybouchnak.com/images/release-ca9fbe69-f47d-4646-a592-439e9ed7165b.jpg"
+      "ogImage": "https://alybouchnak.com/images/silly-goodbye-dance-soundon.jpg"
     },
     "trackSchema": {
       "@context": "https://schema.org",
       "@type": "MusicRecording",
       "@id": "https://alybouchnak.com/track/silly-goodbye-dance-see-you-later-alligator#recording",
-      "name": "Silly Goodbye Dance (See You Later Alligator)",
+      "name": "Silly Goodbye Dance",
       "url": "https://alybouchnak.com/track/silly-goodbye-dance-see-you-later-alligator",
-      "duration": "PT2M58S",
+      "duration": "PT2M37S",
       "genre": "Children's Music",
       "byArtist": {
         "@type": "Person",
@@ -2905,18 +2913,31 @@ export const tracks: Track[] = [
       },
       "datePublished": "2026-09-25",
       "isrcCode": "GXFHP2678212",
-      "description": "A goodbye transition song with animal rhymes, waving, hugs, kisses, stomping and the familiar “See you later, alligator!” refrain.",
-      "image": "https://alybouchnak.com/images/release-ca9fbe69-f47d-4646-a592-439e9ed7165b.jpg",
+      "description": "Silly Goodbye Dance by Aly Bouchnak is a playful goodbye song for preschool circle time, daycare, and playtime. Wave, hop like a kangaroo, stomp like a dinosaur, and join the animal call-and-response.",
+      "recordingOf": {
+        "@type": "MusicComposition",
+        "name": "Silly Goodbye Dance",
+        "iswcCode": "T-341.831.906-5"
+      },
+      "image": "https://alybouchnak.com/images/silly-goodbye-dance-soundon.jpg",
       "sameAs": [
-        "https://musicbrainz.org/recording/4155dd91-54da-4b31-940a-5c60d15caf8b"
+        "https://musicbrainz.org/recording/4155dd91-54da-4b31-940a-5c60d15caf8b",
+        "https://soundcloud.com/aly-bouchnak/silly-goodbye-dance-see-you-later-alligator"
       ]
     },
     "musicbrainzRecordingId": "4155dd91-54da-4b31-940a-5c60d15caf8b",
     "musicbrainzUrl": "https://musicbrainz.org/recording/4155dd91-54da-4b31-940a-5c60d15caf8b",
-    "isStandaloneRelease": false,
+    "isStandaloneRelease": true,
     "amazonUrl": "",
     "routine": "Transition",
-    "otherUrl": ""
+    "otherUrl": "https://sndo.ffm.to/4ko3n94",
+    "releaseStatus": "available",
+    "iswc": "T-341.831.906-5",
+    "independentSoundCloud": {
+      "date": "2026-09-25",
+      "url": "https://soundcloud.com/aly-bouchnak/silly-goodbye-dance-see-you-later-alligator"
+    },
+    "releaseType": "Single"
   },
   {
     "id": 33,
@@ -2997,16 +3018,16 @@ export const tracks: Track[] = [
     "title": "Llama (Drama in Pajamas)",
     "subtitle": "Music by Aly Bouchnak",
     "description": "A playful bedtime story about a llama in polka-dot pajamas, with stop-and-go cues, putting toys away, turning book pages and a quiet goodnight.",
-    "coverImage": "/images/release-328a04b4-be48-45e9-a6e6-32178f5eee76.jpg",
+    "coverImage": "/images/llama-drama-in-pajamas-soundon.webp",
     "artist": "Aly Bouchnak",
-    "releaseDate": "2026-10-09",
+    "releaseDate": "2026-12-18T06:00:00Z",
     "duration": "2:47",
     "bpm": 0,
     "genre": "Children's Music",
     "ageRange": "",
     "mood": "Transitional",
     "isrc": "GXFHP2629495",
-    "upc": "5064041997960",
+    "upc": "5064084305135",
     "album": "The Bloom's House: Volume 2",
     "albumUrl": "/album/the-blooms-house-volume-2",
     "spotifyUrl": "",
@@ -3029,7 +3050,7 @@ export const tracks: Track[] = [
       "description": "A playful bedtime story about a llama in polka-dot pajamas, with stop-and-go cues, putting toys away, turning book pages and a quiet goodnight.",
       "keywords": "Aly Bouchnak, The Blooms House, childrens music",
       "canonical": "https://alybouchnak.com/track/llama-drama-in-pajamas",
-      "ogImage": "https://alybouchnak.com/images/release-328a04b4-be48-45e9-a6e6-32178f5eee76.jpg"
+      "ogImage": "https://alybouchnak.com/images/llama-drama-in-pajamas-soundon.webp"
     },
     "trackSchema": {
       "@context": "https://schema.org",
@@ -3052,17 +3073,30 @@ export const tracks: Track[] = [
       "datePublished": "2026-10-09",
       "isrcCode": "GXFHP2629495",
       "description": "A playful bedtime story about a llama in polka-dot pajamas, with stop-and-go cues, putting toys away, turning book pages and a quiet goodnight.",
-      "image": "https://alybouchnak.com/images/release-328a04b4-be48-45e9-a6e6-32178f5eee76.jpg",
+      "recordingOf": {
+        "@type": "MusicComposition",
+        "name": "Llama (Drama in Pajamas)",
+        "iswcCode": "T-341.831.849-3"
+      },
+      "image": "https://alybouchnak.com/images/llama-drama-in-pajamas-soundon.webp",
       "sameAs": [
-        "https://musicbrainz.org/recording/918159d7-f659-4d7c-9291-5a7a00e97e63"
+        "https://musicbrainz.org/recording/918159d7-f659-4d7c-9291-5a7a00e97e63",
+        "https://soundcloud.com/aly-bouchnak/llama-drama-in-pajamas"
       ]
     },
     "musicbrainzRecordingId": "918159d7-f659-4d7c-9291-5a7a00e97e63",
     "musicbrainzUrl": "https://musicbrainz.org/recording/918159d7-f659-4d7c-9291-5a7a00e97e63",
-    "isStandaloneRelease": false,
+    "isStandaloneRelease": true,
     "amazonUrl": "",
     "routine": "Bedtime",
-    "otherUrl": ""
+    "otherUrl": "",
+    "releaseStatus": "announced",
+    "iswc": "T-341.831.849-3",
+    "independentSoundCloud": {
+      "date": "2026-10-09",
+      "url": "https://soundcloud.com/aly-bouchnak/llama-drama-in-pajamas"
+    },
+    "releaseType": "Single"
   },
   {
     "id": 35,
@@ -3072,14 +3106,14 @@ export const tracks: Track[] = [
     "description": "A modern Billy Boy sing-along about exploring the sky, sea, moon and park, with jumping, spinning and a playful dance drop.",
     "coverImage": "/images/release-7d43efd4-4693-4de5-a3e2-07d1a0fac646.jpg",
     "artist": "Aly Bouchnak",
-    "releaseDate": "2026-09-11",
+    "releaseDate": "",
     "duration": "2:07",
     "bpm": 0,
     "genre": "Children's Music",
     "ageRange": "",
     "mood": "Energetic",
     "isrc": "GXF972681613",
-    "upc": "5064011078002",
+    "upc": "",
     "album": "The Bloom's House: Volume 2",
     "albumUrl": "/album/the-blooms-house-volume-2",
     "spotifyUrl": "",
@@ -3127,7 +3161,8 @@ export const tracks: Track[] = [
       "description": "A modern Billy Boy sing-along about exploring the sky, sea, moon and park, with jumping, spinning and a playful dance drop.",
       "image": "https://alybouchnak.com/images/release-7d43efd4-4693-4de5-a3e2-07d1a0fac646.jpg",
       "sameAs": [
-        "https://musicbrainz.org/recording/cfa20fd7-6247-48b2-b8b4-063825d3b200"
+        "https://musicbrainz.org/recording/cfa20fd7-6247-48b2-b8b4-063825d3b200",
+        "https://soundcloud.com/aly-bouchnak/billy-boy"
       ]
     },
     "musicbrainzRecordingId": "cfa20fd7-6247-48b2-b8b4-063825d3b200",
@@ -3135,7 +3170,11 @@ export const tracks: Track[] = [
     "isStandaloneRelease": false,
     "amazonUrl": "",
     "routine": "Playtime",
-    "otherUrl": ""
+    "otherUrl": "",
+    "independentSoundCloud": {
+      "date": "2026-09-11",
+      "url": "https://soundcloud.com/aly-bouchnak/billy-boy"
+    }
   },
   {
     "id": 36,
@@ -3211,6 +3250,70 @@ export const tracks: Track[] = [
     "amazonUrl": "",
     "routine": "Movement",
     "otherUrl": ""
+  },
+  {
+    "id": 37,
+    "slug": "the-wiggity-twist",
+    "artist": "Aly Bouchnak",
+    "bpm": 0,
+    "ageRange": "",
+    "mood": "",
+    "album": "",
+    "albumUrl": "",
+    "spotifyUrl": "",
+    "appleMusicUrl": "",
+    "youtubeUrl": "",
+    "lyricsPreview": [],
+    "lyricsFull": "",
+    "educationalBenefits": [],
+    "artistNote": "",
+    "relatedTracks": [],
+    "seo": {
+      "title": "The Wiggity Twist | Aly Bouchnak",
+      "description": "The Wiggity Twist by Aly Bouchnak turns little wiggles into an easy dance break. It is the first single from The Bloom’s House: Volume 3.",
+      "keywords": "",
+      "canonical": "https://alybouchnak.com/track/the-wiggity-twist",
+      "ogImage": "https://alybouchnak.com/images/the-wiggity-twist-soundon.webp"
+    },
+    "trackSchema": {
+      "@context": "https://schema.org",
+      "@type": "MusicRecording",
+      "@id": "https://alybouchnak.com/track/the-wiggity-twist#recording",
+      "name": "The Wiggity Twist",
+      "url": "https://alybouchnak.com/track/the-wiggity-twist",
+      "duration": "PT2M57S",
+      "genre": "Children's Music",
+      "byArtist": {
+        "@type": "Person",
+        "@id": "https://alybouchnak.com/#artist",
+        "name": "Aly Bouchnak"
+      },
+      "isrcCode": "QT8CS2683527",
+      "description": "The Wiggity Twist by Aly Bouchnak turns little wiggles into an easy dance break. It is the first single from The Bloom’s House: Volume 3.",
+      "recordingOf": {
+        "@type": "MusicComposition",
+        "name": "The Wiggity Twist",
+        "iswcCode": "T-346.080.359-8"
+      },
+      "image": "https://alybouchnak.com/images/the-wiggity-twist-soundon.webp",
+      "sameAs": []
+    },
+    "title": "The Wiggity Twist",
+    "subtitle": "A wiggle dance for toddlers and preschoolers",
+    "description": "The Wiggity Twist by Aly Bouchnak turns little wiggles into an easy dance break. It is the first single from The Bloom’s House: Volume 3.",
+    "releaseDate": "2027-01-01",
+    "releaseStatus": "announced",
+    "coverImage": "/images/the-wiggity-twist-soundon.webp",
+    "duration": "2:57",
+    "genre": "Children's Music",
+    "routine": "Movement",
+    "upc": "5064084980530",
+    "isrc": "QT8CS2683527",
+    "iswc": "T-346.080.359-8",
+    "otherUrl": "https://sndo.ffm.to/m5alnro",
+    "isStandaloneRelease": true,
+    "releaseType": "Single",
+    "amazonUrl": ""
   }
 ];
 

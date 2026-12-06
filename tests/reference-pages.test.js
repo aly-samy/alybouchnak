@@ -32,11 +32,11 @@ test("daytime collections cover official releases, and bedtime includes every al
   );
   assert.equal(
     daytime.length + bedtime.filter((i) => i.type === "Album").length,
-    31,
+    albums.filter(a => a.status !== 'unverified').length + tracks.filter(t => t.isStandaloneRelease).length,
   );
   assert.equal(
     getDiscographyReleases(albums, tracks, "latest-albums").length,
-    albums.filter((a) => a.type === "Album").length,
+    albums.filter((a) => a.type === "Album" && a.status !== "unverified").length,
   );
 });
 
@@ -45,7 +45,7 @@ test("each discography collection has unique SEO, crawlable links, and matching 
     const html = htmlFor(`discography/${section}`);
     const schema = graphFor(html).find((i) => i["@type"] === "CollectionPage");
     const expected = getDiscographyReleases(albums, tracks, section);
-    assert.equal(schema.url, `https://alybouchnak.com/discography/${section}`);
+    assert.equal(schema.url, `https://alybouchnak.com/discography/${section}/`);
     assert.equal(schema.mainEntity.numberOfItems, expected.length);
     for (const release of expected)
       assert.ok(html.includes(`href="${release.href}"`));
@@ -79,7 +79,8 @@ test("press kit exposes current biography, releases and identifiers without hidd
   const body = html.split("<main")[1];
   for (const track of tracks)
     if (track.isrc) assert.ok(body.includes(track.isrc));
-  for (const album of albums) assert.ok(body.includes(`/album/${album.slug}`));
+  for (const album of albums)
+    assert.equal(body.includes(`/album/${album.slug}`), album.status !== 'unverified', album.slug);
   for (const code of [
     "GXF972564744",
     "GX5MY2662913",

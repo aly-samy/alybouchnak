@@ -12,7 +12,7 @@ test('prerendered pages contain visible content, unique canonicals, social tags 
   for (const route of routes) {
     const html = fs.readFileSync(path.join('dist', route.replace(/^\//, ''), 'index.html'), 'utf8');
     assert.equal((html.match(/rel="canonical"/g) || []).length, 1, route);
-    assert.ok(html.includes(`href="https://alybouchnak.com${route}"`), route);
+    assert.ok(html.includes(`href="https://alybouchnak.com${route === '/' ? route : route + '/'}"`), route);
     assert.ok(/<div id="root"><main/.test(html), route);
     assert.ok(/<meta name="twitter:title"/.test(html), route);
     const schema = /<script type="application\/ld\+json" data-seo="schema">([\s\S]*?)<\/script>/.exec(html);
@@ -20,6 +20,13 @@ test('prerendered pages contain visible content, unique canonicals, social tags 
     assert.ok(JSON.parse(schema[1])['@graph'].length >= 3, route);
     assert.ok(!/placeholder|cdn-cgi\/image/i.test(html), route);
   }
+});
+test('profile page omits dateModified when the editorial record has no timestamp', () => {
+  const html = fs.readFileSync('dist/epk/index.html', 'utf8');
+  const schema = /data-seo="schema">([\s\S]*?)<\/script>/.exec(html);
+  const page = JSON.parse(schema[1])['@graph'].find(item => item['@type'] === 'ProfilePage');
+  assert.ok(page);
+  assert.equal(Object.hasOwn(page, 'dateModified'), false);
 });
 test('apostrophes and full album track listings survive prerendering', () => {
   const album = albums.find(a => a.slug === 'the-blooms-house-volume-1');
@@ -33,8 +40,12 @@ test('apostrophes and full album track listings survive prerendering', () => {
 test('every sitemap URL has a built page and no future lastmod values', () => {
   const xml = fs.readFileSync('dist/sitemap.xml', 'utf8');
   for (const [, url] of xml.matchAll(/<loc>(.*?)<\/loc>/g)) {
-    const route = new URL(url).pathname.replace(/^\//, '');
-    assert.ok(fs.existsSync(path.join('dist', route, 'index.html')), url);
+    const pathname = new URL(url).pathname;
+    assert.ok(pathname.endsWith('/'), url);
+    assert.equal(pathname, pathname.toLowerCase(), url);
+    const page = path.join('dist', pathname.replace(/^\//, ''), 'index.html');
+    assert.ok(fs.existsSync(page), url);
+    assert.ok(fs.readFileSync(page, 'utf8').includes(`rel="canonical" href="${url}"`), url);
   }
   for (const [, date] of xml.matchAll(/<lastmod>(.*?)<\/lastmod>/g)) assert.ok(Date.parse(date) <= Date.now());
   assert.ok(fs.existsSync('dist/sitemap-index.xml'));

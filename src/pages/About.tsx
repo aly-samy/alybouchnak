@@ -44,7 +44,7 @@ export default function About() {
                 "name": "Uncle Aly",
                 "alternateName": ["Aly Bouchnak", "The Bloom's House"],
                 "url": "https://alybouchnak.com/about",
-                "image": ["https://alybouchnak.com/images/Aly-bouchnak-profile.webp"],
+                "image": ["https://alybouchnak.com/images/aly-bouchnak-blue-portrait.webp"],
                 "description": "Uncle Aly (Aly Bouchnak) is a children’s music producer creating modern nursery rhymes and movement-based digital pop for toddlers and preschoolers. His music blends playful energy with structured rhythm to support family dance time, routines, and early learning.",
                 "genre": ["Children's Music", "Digital Pop"],
                 "track": [
@@ -73,7 +73,7 @@ export default function About() {
                 "@id": "https://alybouchnak.com/#person",
                 "name": "Aly Bouchnak",
                 "url": "https://alybouchnak.com",
-                "image": "https://alybouchnak.com/images/Aly-bouchnak-profile.webp",
+                "image": "https://alybouchnak.com/images/aly-bouchnak-blue-portrait.webp",
                 "description": "Children's music artist specializing in Digital Pop and Functional Sleep Music. Creator of 'The Bloom's House'.",
                 "disambiguatingDescription": "Aly Bouchnak is a contemporary children's music artist and songwriter active from 2025.",
                 "birthPlace": {
@@ -126,7 +126,7 @@ export default function About() {
                 description="Meet Uncle Aly. The Bloom's House offers balanced stimulation & a guilt-free Cocomelon alternative. Gentle parenting music & toddler routine hacks."
                 keywords="Uncle Aly, Aly Bouchnak, The Bloom's House, balanced stimulation, Cocomelon alternative, gentle parenting music, SEL songs, toddler routine hacks"
                 canonical="https://alybouchnak.com/about"
-                ogImage="https://alybouchnak.com/images/Aly-bouchnak-profile.webp"
+                ogImage="https://alybouchnak.com/images/aly-bouchnak-blue-portrait.webp"
                 ogType="website"
                 schemaData={schemaData}
             />
@@ -142,7 +142,7 @@ export default function About() {
                         <div className="w-full lg:w-1/2 fade-up">
                             <div className="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-2xl border-4 border-white/20 transform rotate-1">
                                 <img
-                                    src="/images/Aly-bouchnak-profile.webp"
+                                    src="/images/aly-bouchnak-blue-portrait.webp"
                                     alt="Aly Bouchnak (Uncle Aly)"
                                     className="w-full h-full object-cover"
                                 />

@@ -138,7 +138,7 @@ const About = () => {
             <div className="relative">
               <div className="absolute inset-0 bg-[#F7E859] rounded-full blur-3xl opacity-30 scale-110" />
               <OptimizedImage
-                src="/images/Aly-bouchnak-profile.webp"
+                src="/images/aly-bouchnak-blue-portrait.webp"
                 alt="Aly Bouchnak"
                 width={384}
                 height={384}

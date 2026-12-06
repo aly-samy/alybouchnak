@@ -134,7 +134,7 @@ function DynamicAlbumPage() {
       '@id': 'https://alybouchnak.com/#artist',
       'name': 'Aly Bouchnak'
     },
-    'datePublished': albumData.releaseDate.slice(0, 10),
+    ...(albumData.status !== 'unverified' && { datePublished: albumData.releaseDate.slice(0, 10) }),
     'sameAs': [albumData.musicbrainzUrl].filter(Boolean),
     'albumReleaseType': albumData.type === 'EP' ? 'https://schema.org/EPRelease' : 'https://schema.org/AlbumRelease',
     'genre': albumData.genre,
@@ -241,7 +241,9 @@ function DynamicAlbumPage() {
                   </p>
 
                   {/* Streaming Links - Show Pre-Save/Coming Soon if not released */}
-                  {isReleased ? (
+                  {albumData.status === 'unverified' ? (
+                    <p className="text-sm text-white/90">The complete collection is not confirmed on streaming platforms. See the individual track pages for current listening options.</p>
+                  ) : isReleased ? (
                     <>
                       {/* Main Spotify Link + Other Platforms */}
                       <div className="flex flex-col items-center lg:items-start gap-5">
@@ -424,7 +426,7 @@ function DynamicAlbumPage() {
                     </span>
                     <span className="flex items-center gap-1.5">
                       <Activity className="w-4 h-4" />
-                      Release date: {formatDate(albumData.releaseDate)}
+                      {albumData.status === 'unverified' ? 'Catalog date:' : 'Release date:'} {formatDate(albumData.releaseDate)}
                     </span>
                   </div>
                 </div>

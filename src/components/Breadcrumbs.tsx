@@ -6,7 +6,7 @@ interface BreadcrumbItem {
   path: string;
 }
 
-const Breadcrumbs = () => {
+const Breadcrumbs = ({ currentTitle }: { currentTitle?: string } = {}) => {
   const location = useLocation();
   
   const getBreadcrumbs = (): BreadcrumbItem[] => {
@@ -106,7 +106,7 @@ const Breadcrumbs = () => {
               )}
               {index === breadcrumbs.length - 1 ? (
                 <span className="font-medium text-[#101010]">
-                  {breadcrumb.name}
+                  {currentTitle || breadcrumb.name}
                 </span>
               ) : (
                 <Link

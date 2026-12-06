@@ -5,10 +5,19 @@ import { readData } from './read-data.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'src/data/musicbrainz-catalog.json'), 'utf8'));
+// Artist-confirmed cancellations, shelved products, and distributor single metadata take precedence
+// over scheduled-but-unissued MusicBrainz release entries and the CMS snapshot.
+const distributor = JSON.parse(fs.readFileSync(path.join(root, 'src/data/distributor-catalog.json'), 'utf8'));
+const excludedEps = [...distributor.cancelledEps, ...distributor.shelvedEps];
+const cancelledGroups = new Set(excludedEps.map(release => release.groupId));
+const cancelledUpcs = new Set(excludedEps.map(release => release.upc));
+const catalogueReleases = catalog.releases.filter(release => !cancelledGroups.has(release.groupId) && !cancelledUpcs.has(release.barcode));
 const tracksFile = path.join(root, 'src/data/tracks.ts');
 const albumsFile = path.join(root, 'src/data/albums.ts');
 const tracks = readData(tracksFile, 'tracks');
-const albums = readData(albumsFile, 'albums');
+const albums = readData(albumsFile, 'albums').filter(album => !(
+  cancelledGroups.has(album.musicbrainzReleaseGroupId) || cancelledUpcs.has(album.upc)
+));
 const artistUpdates = readData(path.join(root, 'src/data/artist-catalog.ts'), 'artistUpdates');
 const normalize = title => title.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]/g, '');
 const duration = ms => `${Math.floor(ms / 60000)}:${String(Math.round(ms / 1000) % 60).padStart(2, '0')}`;
@@ -25,7 +34,7 @@ for (const recording of catalog.recordings) {
     track = tracks.find(t => !t.musicbrainzRecordingId && !t.isrc && normalize(t.title) === normalize(recording.title));
   }
   if (!track) {
-    const releases = catalog.releases.filter(r => r.tracks.some(t => t.recordingId === recording.id)).sort((a, b) => a.date.localeCompare(b.date));
+    const releases = catalogueReleases.filter(r => r.tracks.some(t => t.recordingId === recording.id)).sort((a, b) => a.date.localeCompare(b.date));
     const first = releases[0];
     if (!first) continue;
     const slug = slugify(recording.title) + (tracks.some(t => normalize(t.title) === normalize(recording.title)) ? `-${first.date.slice(0, 4)}` : '');
@@ -49,7 +58,7 @@ for (const recording of catalog.recordings) {
   track.releaseDate = recording.date || track.releaseDate;
   if (recording.length) track.duration = duration(recording.length);
   if (!track.coverImage || (track.coverImage.startsWith('/') && !fs.existsSync(path.join(root, 'public', track.coverImage)))) {
-    track.coverImage = catalog.releases.find(r => r.tracks.some(t => t.recordingId === recording.id))?.coverImage || '';
+    track.coverImage = catalogueReleases.find(r => r.tracks.some(t => t.recordingId === recording.id))?.coverImage || '';
   }
   track.subtitle ||= 'Music by Aly Bouchnak';
   track.seo ||= { title: `${track.title} | Aly Bouchnak`, description: track.description || '', keywords: 'Aly Bouchnak, childrens music', canonical: `https://alybouchnak.com/track/${track.slug}`, ogImage: '' };
@@ -70,7 +79,7 @@ for (const recording of catalog.recordings) {
   }
 }
 
-for (const release of catalog.releases) {
+for (const release of catalogueReleases) {
   const releaseTracks = release.tracks.map(t => recordingMap.get(t.recordingId)).filter(Boolean);
   if (release.type === 'Single') {
     const track = releaseTracks[0];
@@ -110,7 +119,7 @@ for (const release of catalog.releases) {
       track.album = album.title;
       track.albumUrl = `/album/${album.slug}`;
     }
-    if (!track.isStandaloneRelease) track.isStandaloneRelease = catalog.releases.some(r => r.type === 'Single' && r.tracks.some(t => t.recordingId === track.musicbrainzRecordingId));
+    if (!track.isStandaloneRelease) track.isStandaloneRelease = catalogueReleases.some(r => r.type === 'Single' && r.tracks.some(t => t.recordingId === track.musicbrainzRecordingId));
     if (release.tracks[0]?.recordingId === track.musicbrainzRecordingId) {
       for (const key of ['spotifyUrl', 'appleMusicUrl', 'youtubeUrl', 'amazonUrl']) track[key] = validLink(track[key]) || release[key] || '';
     }
@@ -132,6 +141,67 @@ for (const update of artistUpdates) {
   }
 }
 
+for (const slug of distributor.unverifiedAlbums ?? []) {
+  const album = albums.find(item => item.slug === slug);
+  if (!album) throw new Error(`Unverified album not found: ${slug}`);
+  album.status = 'unverified';
+  for (const key of ['spotifyUrl', 'appleMusicUrl', 'youtubeUrl', 'amazonUrl', 'otherUrl']) album[key] = '';
+}
+
+for (const { groupId, upc } of distributor.unverifiedEps ?? []) {
+  const album = albums.find(a => a.musicbrainzReleaseGroupId === groupId && a.upc === upc);
+  if (!album) throw new Error(`Unverified EP not found in catalog: ${groupId}`);
+  album.status = 'unverified';
+}
+
+for (const { trackSlug, soundOnExpected } of [...excludedEps, ...(distributor.unverifiedEps ?? [])]) {
+  const track = tracks.find(t => t.slug === trackSlug);
+  if (!track) throw new Error(`Excluded EP does not map to a public recording: ${trackSlug}`);
+  // Keep the recording and any independent album membership, but do not expose
+  // the old EP's date, barcode, or store links as recording information.
+  Object.assign(track, {
+    releaseDate: '', upc: '', spotifyUrl: '', appleMusicUrl: '', youtubeUrl: '', amazonUrl: '', otherUrl: '',
+  });
+  if (soundOnExpected) track.soundOnExpected = true;
+  delete track.releaseGroupId;
+  delete track.releaseType;
+  track.isStandaloneRelease = false;
+}
+
+for (const single of distributor.singles) {
+  let track = tracks.find(t => t.slug === single.trackSlug || (single.isrc && t.isrc === single.isrc));
+  const { trackSlug, createTrack, ...verifiedMetadata } = single;
+  if (!track && createTrack) {
+    track = {
+      id: nextTrackId++, slug: trackSlug, artist: 'Aly Bouchnak',
+      bpm: 0, ageRange: '', mood: '', album: '', albumUrl: '',
+      spotifyUrl: '', appleMusicUrl: '', youtubeUrl: '',
+      lyricsPreview: [], lyricsFull: '', educationalBenefits: [], artistNote: '', relatedTracks: [],
+      seo: { title: '', description: '', keywords: '', canonical: `https://alybouchnak.com/track/${trackSlug}`, ogImage: '' },
+      trackSchema: {},
+    };
+    tracks.push(track);
+  }
+  if (!track) throw new Error(`Distributor single does not map to a public recording: ${trackSlug}`);
+  // A verified distributor product may still lack a confirmed date. Its codes
+  // can appear on the recording page, but never as a dated catalog entry.
+  Object.assign(track, verifiedMetadata, {
+    isStandaloneRelease: Boolean(verifiedMetadata.releaseDate),
+    releaseType: 'Single',
+  });
+  track.seo.title = `${track.title} | Aly Bouchnak`;
+  track.seo.description = track.description;
+}
+
+for (const publication of distributor.independentSoundCloud ?? []) {
+  const track = tracks.find(t => t.slug === publication.trackSlug);
+  if (!track) throw new Error(`Independent SoundCloud publication does not map to a recording: ${publication.trackSlug}`);
+  if (publication.url && !/^https:\/\/soundcloud\.com\/[\w-]+\/[\w-]+\/?$/i.test(publication.url)) throw new Error(`Invalid SoundCloud publication link: ${publication.url}`);
+  if (publication.date && (!/^\d{4}-\d{2}-\d{2}$/.test(publication.date) || !Number.isFinite(Date.parse(publication.date)) || new Date(publication.date).toISOString().slice(0, 10) !== publication.date)) throw new Error(`Invalid SoundCloud publication date: ${publication.date}`);
+  const { trackSlug, ...publicationDetails } = publication;
+  track.independentSoundCloud = publicationDetails;
+}
+
 for (const track of tracks) {
   for (const key of ['spotifyUrl', 'appleMusicUrl', 'youtubeUrl', 'amazonUrl', 'otherUrl']) track[key] = validLink(track[key]) || '';
   const url = `https://alybouchnak.com/track/${track.slug}`;
@@ -141,9 +211,10 @@ for (const track of tracks) {
     '@context': 'https://schema.org', '@type': 'MusicRecording', '@id': `${url}#recording`, name: track.title, url,
     duration: `PT${minutes}M${seconds}S`, genre: track.genre || "Children's Music",
     byArtist: { '@type': 'Person', '@id': 'https://alybouchnak.com/#artist', name: 'Aly Bouchnak' },
-    inAlbum: { '@type': 'MusicAlbum', name: track.album, '@id': `https://alybouchnak.com${track.albumUrl}` },
-    datePublished: track.releaseDate.slice(0, 10), ...(track.isrc ? { isrcCode: track.isrc } : {}), description: track.description,
-    image: `https://alybouchnak.com${track.coverImage}`, sameAs: [track.musicbrainzUrl].filter(Boolean),
+    ...(track.album && track.albumUrl ? { inAlbum: { '@type': 'MusicAlbum', name: track.album, '@id': `https://alybouchnak.com${track.albumUrl}` } } : {}),
+    ...((track.independentSoundCloud?.date || (!track.independentSoundCloud && track.releaseDate && track.releaseStatus !== 'announced')) ? { datePublished: track.independentSoundCloud?.date || track.releaseDate.slice(0, 10) } : {}), ...(track.isrc ? { isrcCode: track.isrc } : {}), description: track.description,
+    ...(track.iswc ? { recordingOf: { '@type': 'MusicComposition', name: track.title, iswcCode: track.iswc } } : {}),
+    image: `https://alybouchnak.com${track.coverImage}`, sameAs: [track.musicbrainzUrl, track.independentSoundCloud?.url].filter(Boolean),
   };
 }
 
@@ -156,4 +227,4 @@ function writeArray(file, name, data) {
 }
 writeArray(tracksFile, 'tracks', tracks);
 writeArray(albumsFile, 'albums', albums);
-console.log(`Catalog reconciled: ${catalog.releases.length} releases, ${tracks.length} track pages, ${albums.length} album/EP pages.`);
+console.log(`Catalog reconciled: ${catalogueReleases.length + distributor.singles.filter(single => single.releaseDate).length} releases, ${tracks.length} track pages, ${albums.length} album/EP pages.`);

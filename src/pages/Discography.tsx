@@ -13,6 +13,7 @@ import {
   type DiscographySection,
 } from "../lib/discography";
 import { formatDate } from "../lib/formatDate";
+import { upcomingTeasers } from "../data/january-release-drafts";
 
 const icons = [Disc3, Sun, Moon];
 export default function Discography({
@@ -23,6 +24,7 @@ export default function Discography({
   const [query, setQuery] = useState("");
   const [year, setYear] = useState("all");
   const [type, setType] = useState("all");
+  const wiggity = getAllTracks().find(track => track.slug === "the-wiggity-twist");
   const info = discographySections.find((item) => item.slug === section);
   const releases = section
     ? getDiscographyReleases(getAllAlbums(), getAllTracks(), section)
@@ -97,6 +99,24 @@ export default function Discography({
             </NavLink>
           ))}
         </nav>
+        {!info && (
+          <section aria-labelledby="upcoming" className="bg-white rounded-3xl p-6 sm:p-8 mb-10 border border-gray-200">
+            <h2 id="upcoming" className="font-['Fredoka_One'] text-2xl">Upcoming releases</h2>
+            <ul className="grid sm:grid-cols-2 gap-4 mt-5">
+              {wiggity && Date.parse(wiggity.releaseDate) >= Date.parse(today) && <li className="rounded-2xl bg-[#C8F0F7] p-4 sm:col-span-2">
+                <Link to="/track/the-wiggity-twist/" className="font-bold underline">The Wiggity Twist</Link>
+                <p className="text-sm mt-1">Scheduled for <time dateTime={wiggity.releaseDate}>{formatDate(wiggity.releaseDate)}</time> · The Bloom’s House: Volume 3</p>
+              </li>}
+              {upcomingTeasers.map(item => (
+                <li key={item.title} className="rounded-2xl bg-[#F6FBFC] p-4">
+                  <p className="text-xs font-bold uppercase tracking-wide text-[#A7401B]">Coming soon</p>
+                  <h3 className="font-bold mt-1">{item.title}</h3>
+                  <p className="text-sm mt-1">{item.description}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {!info ? (
           <>
             <div className="grid md:grid-cols-3 gap-6">
@@ -244,7 +264,7 @@ export default function Discography({
                       {item.type}
                       {item.releaseDate.slice(0, 10) > today
                         ? " · Upcoming"
-                        : ""}
+                        : item.releaseStatus === 'announced' ? " · Announced" : ""}
                     </p>
                     <h2 className="font-['Fredoka_One'] text-xl mb-3">
                       <Link to={item.href} className="hover:underline">
@@ -252,7 +272,7 @@ export default function Discography({
                       </Link>
                     </h2>
                     <p className="text-sm text-gray-600 mb-3">
-                      Release date:{" "}
+                      {item.releaseStatus === 'announced' ? 'Announced date:' : 'Release date:'}{" "}
                       <time dateTime={item.releaseDate.slice(0, 10)}>
                         {formatDate(item.releaseDate)}
                       </time>

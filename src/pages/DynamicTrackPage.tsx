@@ -56,7 +56,9 @@ function DynamicTrackPage() {
   useEngagementTracking(trackData?.title || 'Track Page');
 
   // Helper to check if track is released (has valid streaming URL, not placeholder)
-  const isReleased = trackData && hasReleased(trackData.releaseDate);
+  const releaseDatePassed = trackData && hasReleased(trackData.releaseDate);
+  const isReleased = releaseDatePassed && trackData.releaseStatus !== 'announced';
+  const hasOnlySoundCloud = Boolean(trackData?.independentSoundCloud && !trackData?.releaseStatus && !trackData?.soundOnExpected);
   const hasPreSaveLink = trackData && trackData.otherUrl && !trackData.otherUrl.includes('placeholder');
 
   useEffect(() => {
@@ -153,12 +155,12 @@ function DynamicTrackPage() {
             className="absolute inset-[-20%] bg-cover bg-center blur-2xl scale-125 opacity-70"
             style={{ backgroundImage: `url(${trackData.coverImage})` }}
           />
-          <div className="absolute inset-0 bg-black/60" />
+          <div className="absolute inset-0 bg-[#F6FBFC]/85" />
           <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#C8F0F7] to-transparent" />
         </div>
 
         <div className="relative z-10 pt-20">
-          <Breadcrumbs />
+          <Breadcrumbs currentTitle={trackData.title} />
 
           {/* Hero Section */}
           <div ref={heroRef} className="relative px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
@@ -232,26 +234,30 @@ function DynamicTrackPage() {
                       </div>
                       <div className="text-center p-3 bg-white/60 rounded-2xl">
                         <Music className="w-5 h-5 text-[#F26B3A] mx-auto mb-1" />
-                        <div className="text-xs text-[#2A2A2A]/60">Album</div>
-                        <div className="text-sm font-semibold text-[#101010]">{trackData.album.split(':')[0]}</div>
+                        <div className="text-xs text-[#2A2A2A]/60">{trackData.releaseType === 'Single' ? 'Also on' : 'Album'}</div>
+                        <div className="text-sm font-semibold text-[#101010]">{trackData.album || '—'}</div>
                       </div>
-                      <div className="text-center p-3 bg-white/60 rounded-2xl">
+                      {!hasOnlySoundCloud && <div className="text-center p-3 bg-white/60 rounded-2xl">
                         <Zap className="w-5 h-5 text-[#F26B3A] mx-auto mb-1" />
-                        <div className="text-xs text-[#2A2A2A]/60">Release date</div>
-                        <div className="text-sm font-semibold text-[#101010]">{new Date(trackData.releaseDate).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })}</div>
-                      </div>
+                        <div className="text-xs text-[#2A2A2A]/60">{trackData.independentSoundCloud ? (trackData.releaseDate ? 'SoundOn single date' : 'SoundOn release date') : trackData.releaseStatus === 'announced' && trackData.releaseDate ? 'Announced date' : 'Release date'}</div>
+                        <div className="text-sm font-semibold text-[#101010]">{trackData.releaseDate ? new Date(trackData.releaseDate).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : 'Not announced'}</div>
+                      </div>}
                     </div>
 
                     {/* International Codes */}
                     <div className="flex flex-wrap gap-4 justify-center lg:justify-start mb-6">
-                      <div className="px-4 py-2 bg-[#F7E859]/40 rounded-lg border border-[#F7E859]">
-                        <span className="text-xs text-[#2A2A2A]/60">ISRC</span>
+                      {trackData.isrc && <div className="px-4 py-2 bg-[#F7E859]/40 rounded-lg border border-[#F7E859]">
+                        <span className="text-xs text-[#2A2A2A]/70">Recording ISRC</span>
                         <div className="text-sm font-mono font-semibold text-[#101010]">{trackData.isrc}</div>
-                      </div>
-                      <div className="px-4 py-2 bg-[#C8F0F7]/60 rounded-lg border border-[#C8F0F7]">
-                        <span className="text-xs text-[#2A2A2A]/60">UPC</span>
+                      </div>}
+                      {trackData.upc && <div className="px-4 py-2 bg-[#C8F0F7]/60 rounded-lg border border-[#C8F0F7]">
+                        <span className="text-xs text-[#2A2A2A]/60">{trackData.independentSoundCloud ? 'SoundOn single UPC' : 'UPC'}</span>
                         <div className="text-sm font-mono font-semibold text-[#101010]">{trackData.upc}</div>
-                      </div>
+                      </div>}
+                      {trackData.iswc && <div className="px-4 py-2 bg-[#F7E859]/40 rounded-lg border border-[#F7E859]">
+                        <span className="text-xs text-[#2A2A2A]/70">Composition ISWC</span>
+                        <div className="text-sm font-mono font-semibold text-[#101010]">{trackData.iswc}</div>
+                      </div>}
                       <div className="px-4 py-2 bg-[#F26B3A]/10 rounded-lg border border-[#F26B3A]/20">
                         <span className="text-xs text-[#2A2A2A]/60">Routine</span>
                         <div className="text-sm font-semibold text-[#101010]">{trackData.routine || '—'}</div>
@@ -281,7 +287,7 @@ function DynamicTrackPage() {
 
                           {/* Other Platforms */}
                           <div className="flex items-center flex-wrap justify-center lg:justify-start gap-3 w-full lg:w-auto mt-2">
-                            <span className="text-sm font-semibold text-white/90 mr-2">Also on:</span>
+                            <span className="text-sm font-semibold text-[#2A2A2A] mr-2">Also on:</span>
 
                             {/* Apple Music */}
                             {trackData.appleMusicUrl && (<a
@@ -292,11 +298,11 @@ function DynamicTrackPage() {
                                 trackEvent(EventCategories.STREAMING, EventActions.APPLE_MUSIC_CLICK, trackData.title);
                                 trackStreamClick("Apple Music", trackData.title, "track");
                               }}
-                              className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all duration-300 overflow-hidden group-hover:w-auto group-hover:px-4"
+                              className="w-10 h-10 rounded-full bg-white/70 flex items-center justify-center hover:bg-white transition-all duration-300 overflow-hidden group-hover:w-auto group-hover:px-4"
                               title="Apple Music"
                             >
-                              <AppleMusicIcon className="w-5 h-5 text-white flex-shrink-0" />
-                              <span className="max-w-0 overflow-hidden group-hover:max-w-[100px] group-hover:ml-2 text-white text-sm whitespace-nowrap transition-all duration-300">Apple Music</span>
+                              <AppleMusicIcon className="w-5 h-5 text-[#101010] flex-shrink-0" />
+                              <span className="max-w-0 overflow-hidden group-hover:max-w-[100px] group-hover:ml-2 text-[#101010] text-sm whitespace-nowrap transition-all duration-300">Apple Music</span>
                             </a>)}
 
                             {/* YouTube */}
@@ -308,11 +314,11 @@ function DynamicTrackPage() {
                                 trackEvent(EventCategories.STREAMING, EventActions.YOUTUBE_CLICK, trackData.title);
                                 trackStreamClick("YouTube", trackData.title, "track");
                               }}
-                              className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all duration-300 overflow-hidden group-hover:w-auto group-hover:px-4"
+                              className="w-10 h-10 rounded-full bg-white/70 flex items-center justify-center hover:bg-white transition-all duration-300 overflow-hidden group-hover:w-auto group-hover:px-4"
                               title="YouTube Music"
                             >
-                              <Youtube className="w-5 h-5 text-white flex-shrink-0" />
-                              <span className="max-w-0 overflow-hidden group-hover:max-w-[100px] group-hover:ml-2 text-white text-sm whitespace-nowrap transition-all duration-300">YouTube</span>
+                              <Youtube className="w-5 h-5 text-[#101010] flex-shrink-0" />
+                              <span className="max-w-0 overflow-hidden group-hover:max-w-[100px] group-hover:ml-2 text-[#101010] text-sm whitespace-nowrap transition-all duration-300">YouTube</span>
                             </a>)}
 
                             {/* Amazon Music */}
@@ -325,11 +331,11 @@ function DynamicTrackPage() {
                                   trackEvent(EventCategories.STREAMING, EventActions.AMAZON_CLICK, trackData.title);
                                   trackStreamClick("Amazon", trackData.title, "track");
                                 }}
-                                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all duration-300 overflow-hidden group-hover:w-auto group-hover:px-4"
+                                className="w-10 h-10 rounded-full bg-white/70 flex items-center justify-center hover:bg-white transition-all duration-300 overflow-hidden group-hover:w-auto group-hover:px-4"
                                 title="Amazon Music"
                               >
                                 <Music className="w-5 h-5 text-[#F26B3A] flex-shrink-0" />
-                                <span className="max-w-0 overflow-hidden group-hover:max-w-[100px] group-hover:ml-2 text-white text-sm whitespace-nowrap transition-all duration-300">Amazon</span>
+                                <span className="max-w-0 overflow-hidden group-hover:max-w-[100px] group-hover:ml-2 text-[#101010] text-sm whitespace-nowrap transition-all duration-300">Amazon</span>
                               </a>
                             )}
 
@@ -343,11 +349,11 @@ function DynamicTrackPage() {
                                   trackEvent(EventCategories.STREAMING, EventActions.OTHER_PLATFORM_CLICK, trackData.title);
                                   trackStreamClick("Other Platforms", trackData.title, "track");
                                 }}
-                                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all duration-300 overflow-hidden group-hover:w-auto group-hover:px-4"
+                                className="w-10 h-10 rounded-full bg-white/70 flex items-center justify-center hover:bg-white transition-all duration-300 overflow-hidden group-hover:w-auto group-hover:px-4"
                                 title="More Platforms"
                               >
-                                <Link2 className="w-5 h-5 text-white flex-shrink-0" />
-                                <span className="max-w-0 overflow-hidden group-hover:max-w-[100px] group-hover:ml-2 text-white text-sm whitespace-nowrap transition-all duration-300">More</span>
+                                <Link2 className="w-5 h-5 text-[#101010] flex-shrink-0" />
+                                <span className="max-w-0 overflow-hidden group-hover:max-w-[100px] group-hover:ml-2 text-[#101010] text-sm whitespace-nowrap transition-all duration-300">More</span>
                               </a>
                             )}
                           </div>
@@ -363,31 +369,40 @@ function DynamicTrackPage() {
                           onClick={() => {
                             trackEvent(EventCategories.CONVERSION, EventActions.PRE_SAVE_CLICK, trackData.title);
                           }}
-                          className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#F26B3A] to-[#F7E859] text-white font-bold rounded-full hover:shadow-xl transition-all duration-200 transform hover:-translate-y-1"
+                          className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#F26B3A] to-[#F7E859] text-[#101010] font-bold rounded-full hover:shadow-xl transition-all duration-200 transform hover:-translate-y-1"
                         >
                           <Music2 className="w-6 h-6" />
-                          Pre-Save on Spotify
+                          {releaseDatePassed ? 'Check official release page' : 'Pre-save'}
                           <ExternalLink className="w-4 h-4" />
                         </a>
-                        <span className="text-sm text-white/60">Be the first to hear it when it drops!</span>
+                        <span className="text-sm text-[#2A2A2A]">{releaseDatePassed ? 'See the official page for availability' : trackData.independentSoundCloud ? 'Save the upcoming SoundOn single' : 'Be the first to hear it when it drops!'}</span>
                       </div>
-                    ) : (
+                    ) : !hasOnlySoundCloud ? (
                       /* Coming Soon - Inactive Button */
                       <div className="flex flex-col items-center gap-3">
                         <button
                           disabled
-                          className="inline-flex items-center gap-2 px-8 py-4 bg-white/20 text-white/50 font-bold rounded-full cursor-not-allowed"
+                          className="inline-flex items-center gap-2 px-8 py-4 bg-white/70 text-[#2A2A2A]/70 font-bold rounded-full cursor-not-allowed"
                         >
                           <Music2 className="w-6 h-6" />
-                          Coming Soon
+                          {trackData.releaseDate && !releaseDatePassed ? (trackData.independentSoundCloud ? 'SoundOn single coming soon' : 'Coming Soon') : (trackData.independentSoundCloud ? 'SoundOn release details pending' : 'Release details pending')}
                         </button>
-                        <span className="text-sm text-white/60">This track will be available soon</span>
+                        <span className="text-sm text-[#2A2A2A]">Check back for release details</span>
+                      </div>
+                    ) : null}
+
+                    {trackData.independentSoundCloud && (
+                      <div className="flex flex-wrap gap-x-4 gap-y-2 items-center justify-center lg:justify-start py-3">
+                        <span className="text-sm text-[#2A2A2A]">
+                          Released independently on SoundCloud{trackData.independentSoundCloud.date && <> · SoundCloud release date: <time dateTime={trackData.independentSoundCloud.date}>{new Date(trackData.independentSoundCloud.date).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time></>}
+                        </span>
+                        {trackData.independentSoundCloud.url && <a href={trackData.independentSoundCloud.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-[#101010] underline underline-offset-4">Listen on SoundCloud <ExternalLink className="w-4 h-4" aria-hidden="true" /></a>}
                       </div>
                     )}
 
                     {/* Social Share Buttons */}
-                    <div className="flex items-center gap-3 pt-4 border-t border-white/10">
-                      <span className="text-sm text-white/70">Share:</span>
+                    <div className="flex items-center gap-3 pt-4 border-t border-[#101010]/10">
+                      <span className="text-sm text-[#2A2A2A]">Share:</span>
                       <button
                         onClick={() => {
                           trackEvent(EventCategories.CONVERSION, EventActions.SHARE_CLICK, "Twitter");
@@ -428,7 +443,7 @@ function DynamicTrackPage() {
                           navigator.clipboard.writeText(window.location.href);
                           alert('Link copied to clipboard!');
                         }}
-                        className="w-9 h-9 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#101010] flex items-center justify-center transition-all duration-200"
+                        className="w-9 h-9 rounded-full bg-white/70 hover:bg-white text-[#2A2A2A] hover:text-[#101010] flex items-center justify-center transition-all duration-200"
                         title="Copy Link"
                       >
                         <Link2 className="w-4 h-4" />
